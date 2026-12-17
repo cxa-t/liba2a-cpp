@@ -3,6 +3,15 @@
 #include <a2a/core/exception.hpp>
 #include <sstream>
 
+/**
+ * @file task_manager.cpp
+ * @brief A2A 服务端核心任务生命周期与业务调度管理器（TaskManager）实现文件
+ *
+ * 实现 TaskManager::Impl 私有结构及任务创建、查询、终态校验取消、状态/工件增量更新、
+ * 同步/简化流式消息分发和默认名片回退逻辑，默认采用 MemoryTaskStore 作为底层存储，
+ * 并通过生命周期回调将协议调度与具体智能体业务逻辑解耦。
+ */
+
 namespace a2a 
 {
     // Helper to generate UUID (simplified)
