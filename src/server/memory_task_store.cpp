@@ -1,6 +1,15 @@
 #include <a2a/server/memory_task_store.hpp>
 #include <algorithm>
 
+/**
+ * @file memory_task_store.cpp
+ * @brief 基于内存字典与互斥锁的线程安全任务存储（MemoryTaskStore）实现文件
+ *
+ * 实现 ITaskStore 接口定义的全部任务存取、增量状态更新、产出物追加及会话历史
+ * 截断查询操作，所有方法均通过 std::lock_guard<std::mutex> 保证并发安全，并以
+ * 值拷贝语义隔离内部存储状态与外部调用线程。
+ */
+
 namespace a2a 
 {
     std::optional<AgentTask> MemoryTaskStore::get_task(const std::string& task_id) 
