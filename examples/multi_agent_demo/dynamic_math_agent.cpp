@@ -19,7 +19,7 @@
 using namespace a2a;
 using json = nlohmann::json;
 
-const std::string API_KEY = "own—key";
+const std::string API_KEY = "sk-ws-H.XYDIYDH.AoZ0.MEUCIQD5Q5TLavoTJAg933_taoG6bLs4b55-kBghlP-D51dpqgIgCdZRIkKooHKLpTnHQjPJq-RmXOAuGViE-PmYM8-3sEg";
 
 /**
  * @file dynamic_math_agent.cpp
