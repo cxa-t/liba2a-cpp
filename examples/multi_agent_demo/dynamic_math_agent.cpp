@@ -16,6 +16,16 @@
 
 #include "registry_client.hpp"
 
+/**
+ * @file dynamic_math_agent.cpp
+ * @brief 支持动态服务注册与 Redis 上下文共享的数学计算智能体节点
+ *
+ * 组合 HttpServer、RegistryClient、RedisTaskStore 与 QwenClient，暴露 `/`（A2A
+ * JSON-RPC 2.0 入口）与 `/.well-known/agent-card.json`（名片发现）路由；启动后
+ * 自动向注册中心注册 {"math", "calculator"} 标签并维持心跳，收到 message/send
+ * 后从 Redis 读取历史上下文并调用通义千问生成回复。
+ */
+
 using namespace a2a;
 using json = nlohmann::json;
 
