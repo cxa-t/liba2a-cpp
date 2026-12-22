@@ -15,16 +15,19 @@
 #include <thread>
 #include <chrono>
 
+/**
+ * @file dynamic_orchestrator.cpp
+ * @brief 多智能体系统总控编排器（Orchestrator）节点
+ *
+ * 组合 HttpServer、RegistryClient、RedisTaskStore 与 QwenClient，作为用户请求统一入口：
+ * 负责将对话历史持久化到 Redis、调用通义千问进行意图识别（math/general），并通过
+ * 注册中心动态发现与轮询调用下游专业智能体（如 Math Agent）。
+ */
+
 #include "registry_client.hpp"
 
 using namespace a2a;
 using json = nlohmann::json;
-
-static size_t WriteCallback(void* contents, size_t size, size_t nmemb, std::string* userp) 
-{
-    userp->append((char*)contents, size * nmemb);
-    return size * nmemb;
-}
 
 // 简单的 HTTP 客户端 用来给下游的专业 Agent（比如 Math Agent）发 HTTP POST 请求
 class SimpleHttpClient 
@@ -50,7 +53,7 @@ public:
     }
 };
 
-const std::string API_KEY = "own—key";
+const std::string API_KEY = "sk-ws-H.XYDIYDH.AoZ0.MEUCIQD5Q5TLavoTJAg933_taoG6bLs4b55-kBghlP-D51dpqgIgCdZRIkKooHKLpTnHQjPJq-RmXOAuGViE-PmYM8-3sEg";
 
 class DynamicOrchestrator 
 {
